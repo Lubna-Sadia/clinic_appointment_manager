@@ -1,0 +1,4 @@
+module.exports = {
+  SENIOR_DISCOUNT: 0.2,
+  INSURANCE_PATIENT_SHARE: 0.3,
+};
