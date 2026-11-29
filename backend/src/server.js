@@ -1,3 +1,4 @@
+process.env.DB_FILE = process.env.DB_FILE || 'clinic.db';
 const app = require('./app');
 
 const PORT = process.env.PORT || 3000;
