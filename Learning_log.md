@@ -65,3 +65,16 @@
 **What I learned:** Learned how to implement Express middleware and use JWT-based authentication together with role-based authorization. Understood how middleware can verify a user's identity and restrict certain operations to specific roles. Also learned the difference between 401 and 403 responses and practiced testing protected routes under different authentication and authorization conditions. Used mocks, in-memory databases, and Supertest to test different layers of the application independently.
 
 **Limitations identified:** The current `/auth/register` endpoint allows users to register with the `admin` role. Although this is acceptable for the scope of this lab project, it would be a security risk in a real application. Admin accounts should only be created through a protected process rather than allowing anyone to assign themselves administrative privileges.
+
+## Entry 6 – [30/11/2026, 1:50 pm]
+**Goal:** Implement the Booking module and apply the Observer design pattern so that booking events can be broadcast to other parts of the system.
+
+**What I did:** Created a feature branch named `feature/booking-observer`. Added an `appointments` table to the SQLite schema and implemented `BookingRepository`, `BookingService` and the `/appointments` routes for booking, listing and cancelling appointments. Implemented the Observer pattern with an `EventPublisher` class; `BookingService` extends it and publishes `AppointmentBooked` and `AppointmentCancelled` events. Wrote the tests first: `BookingService` and `EventPublisher` were tested with mock repositories and mock observers, `BookingRepository` was tested against a real in-memory SQLite database, and the routes were tested end-to-end with supertest. Opened a Pull Request, left a review comment on the error handling in `EventPublisher`, and merged it. Documented the Observer pattern in `docs/patterns.md`.
+
+**Tools used:** JavaScript, Node.js, Express, SQLite (better-sqlite3), Jest (unit tests and mocks), Supertest, Git and GitHub (branching, commits, Pull Requests and reviews).
+
+**Why:** Booking and cancelling an appointment should trigger other actions such as notifications and billing. With the Observer pattern the booking code only announces what happened and does not need to know who is listening, so new features can be added without changing tested booking logic. Role checks make sure patients can only cancel their own appointments, while admins can cancel any.
+
+**Problems encountered:** Understanding how the subject and observers are connected. Understanding why a failing observer must be caught so it cannot break a booking.
+
+**What I learned:** Learned how the Observer pattern decouples the code that produces an event from the code that reacts to it. Practiced testing with mock objects, including mock observers whose calls can be verified, and learned why the repository is tested against a real database while the service is tested against a mock. Learned how an event-based design makes the system easier to extend. Practiced the TDD workflow, role-based authorization, Pull Requests and code reviews.
