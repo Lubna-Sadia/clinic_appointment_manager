@@ -27,6 +27,15 @@ function createDatabase(filename = ':memory:') {
       is_booked INTEGER NOT NULL DEFAULT 0,
       UNIQUE (doctor_id, start_time)
     );
+
+    CREATE TABLE IF NOT EXISTS appointments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      patient_id INTEGER NOT NULL REFERENCES users(id),
+      doctor_id INTEGER NOT NULL REFERENCES doctors(id),
+      slot_id INTEGER NOT NULL REFERENCES slots(id),
+      status TEXT NOT NULL DEFAULT 'booked' CHECK (status IN ('booked', 'cancelled')),
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   return db;
