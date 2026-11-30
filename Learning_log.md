@@ -78,3 +78,16 @@
 **Problems encountered:** Understanding how the subject and observers are connected. Understanding why a failing observer must be caught so it cannot break a booking.
 
 **What I learned:** Learned how the Observer pattern decouples the code that produces an event from the code that reacts to it. Practiced testing with mock objects, including mock observers whose calls can be verified, and learned why the repository is tested against a real database while the service is tested against a mock. Learned how an event-based design makes the system easier to extend. Practiced the TDD workflow, role-based authorization, Pull Requests and code reviews.
+
+## Entry 7 – [30/11/2026, 2:14 pm]
+**Goal:** Implement the Billing and Payment module, connect it to the Strategy pricing classes, and apply the Adapter design pattern to isolate the third-party payment provider.
+
+**What I did:** Created a feature branch named `feature/billing-payment`. Added a `payments` table and implemented `BillingRepository`, `BillingService` and the `POST /payments` route. The billing service reads the doctor's fee, selects a pricing strategy (standard, senior or insurance), calculates the amount with `PricingCalculator`, and pays through a gateway. Implemented a `PaymentGatewayAdapter` that wraps a `FakePaymentSDK` and converts amounts to cents and SDK responses to our own `{ success, transactionId }` format. Wrote tests first: `BillingService` was tested with mock repositories and a mock gateway covering a successful payment, a declined card and a gateway crash; the adapter was tested with a mock SDK; the repository was tested against a real in-memory database; the route was tested with supertest. Opened a Pull Request, left a review comment on the gateway error handling, and merged it. Documented the Adapter pattern in `docs/patterns.md`.
+
+**Tools used:** JavaScript, Node.js, Express, SQLite (better-sqlite3), Jest (unit tests and mocks), Supertest, Git and GitHub (branching, commits, Pull Requests and reviews).
+
+**Why:** Payment providers have their own interfaces, so calling one directly would tie the whole system to a single vendor. The Adapter pattern gives the application one simple interface, and a different provider only needs a new adapter. Mocking the gateway lets the tests cover declined cards and network failures without any real payment service, and the Strategy pattern keeps fee rules separate from the payment logic.
+
+**Problems encountered:** Understanding why a failed payment is saved with status failed and why it must not block a retry.
+
+**What I learned:** Learned how the Adapter pattern translates between our interface and an incompatible external one, and how it keeps vendor details out of the business logic. Practiced mocking an external dependency to simulate success, failure and crashes, and saw how the validation order (ownership, cancelled, already paid, input checks) ensures the gateway is never called with invalid requests. Learned how several patterns can work together in one feature. Practiced the TDD workflow, Pull Requests and code reviews.
