@@ -36,6 +36,16 @@ function createDatabase(filename = ':memory:') {
       status TEXT NOT NULL DEFAULT 'booked' CHECK (status IN ('booked', 'cancelled')),
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS payments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      appointment_id INTEGER NOT NULL REFERENCES appointments(id),
+      amount REAL NOT NULL,
+      pricing_type TEXT NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('paid', 'failed')),
+      transaction_id TEXT,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   return db;
