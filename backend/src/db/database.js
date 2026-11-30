@@ -46,6 +46,16 @@ function createDatabase(filename = ':memory:') {
       transaction_id TEXT,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS notifications (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      appointment_id INTEGER NOT NULL REFERENCES appointments(id),
+      channel TEXT NOT NULL CHECK (channel IN ('email', 'sms')),
+      message TEXT NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('sent', 'failed')),
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   return db;

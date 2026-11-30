@@ -14,6 +14,11 @@ const PaymentGatewayAdapter = require('./billing/payment/PaymentGatewayAdapter')
 const BillingRepository = require('./billing/BillingRepository');
 const BillingService = require('./billing/BillingService');
 const createBillingRouter = require('./billing/billingRoutes');
+const NotifierFactory = require('./notifications/NotifierFactory');
+const FakeTransport = require('./notifications/FakeTransport');
+const NotificationRepository = require('./notifications/NotificationRepository');
+const NotificationService = require('./notifications/NotificationService');
+const createNotificationRouter = require('./notifications/notificationRoutes');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
 
@@ -34,6 +39,24 @@ const billingService = new BillingService(
   paymentGateway
 );
 
+// Notifications: printed to the console when the server runs, silent during tests.
+const logNotifications = process.env.NODE_ENV !== 'test';
+const notifierFactory = new NotifierFactory({
+  email: new FakeTransport('EMAIL', { log: logNotifications }),
+  sms: new FakeTransport('SMS', { log: logNotifications }),
+});
+const notificationRepository = new NotificationRepository(db);
+const notificationService = new NotificationService({
+  notifierFactory,
+  userRepository,
+  scheduleRepository,
+  notificationRepository,
+  channels: ['email'],
+});
+
+// Observer wiring: the booking code does not know the notifier exists.
+bookingService.subscribe(notificationService);
+
 const app = express();
 app.use(express.json());
 
@@ -45,5 +68,6 @@ app.use('/auth', createAuthRouter(authService));
 app.use('/doctors', createScheduleRouter(scheduleService, JWT_SECRET));
 app.use('/appointments', createBookingRouter(bookingService, JWT_SECRET));
 app.use('/payments', createBillingRouter(billingService, JWT_SECRET));
+app.use('/notifications', createNotificationRouter(notificationService, JWT_SECRET));
 
 module.exports = app;
