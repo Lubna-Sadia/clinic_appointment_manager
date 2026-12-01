@@ -20,4 +20,6 @@ A web application for managing clinic appointments: patients book slots with doc
 - Every feature goes through a pull request into `main`.
 
 ## How to run
-(To be filled in as the project grows.)
+1. Install dependencies: `cd backend`, then `npm install`
+2. Run the tests: `npm test`
+3. Start the server: `npm start` (runs on http://localhost:3000)
