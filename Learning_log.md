@@ -118,7 +118,7 @@
 
 **What I learned:** Learned why conflicts happen: two branches changed the same lines of the same file starting from the same commit. Learned to read the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`), to merge `main` into my branch, to decide the final content by hand, and to finish with `git add` and a merge commit. Learned that Git works fully offline for local branches and commits, and that `-u` sets the upstream branch for later pushes. Also learned that short-lived branches and frequent merges reduce the chance of conflicts, and how to read the history with `git log --graph`.
 
-## Entry 10 – [2/12/2026, 12:33]
+## Entry 10 – [2/12/2026, 12:33 am]
 **Goal:** Build the React frontend for the clinic application and extend the backend so the interface can show useful appointment information.
 
 **What I did:** First created a feature branch named `feature/appointment-details` and, writing the tests first, extended the appointment list so that each appointment includes the doctor's name, specialization, fee, time and a paid flag, using a single SQL join. Then created a feature branch named `feature/react-frontend` and built a React app with Vite. Wrote a small `api.js` helper that sends every request with the login token, and built pages for login and registration, the doctor list with available times and booking, my appointments with payment and cancellation, notifications, and an admin page for adding doctors and time slots. Configured the Vite proxy so the frontend can call the backend without CORS changes. Designed a writing-pad theme with pale yellow paper, a margin line, serif headings and ink-blue buttons using plain CSS. Added `data-testid` attributes to the main elements for the Selenium tests and wrote a seed script for demo data. Opened Pull Requests with review comments for both branches and merged them.
@@ -130,3 +130,29 @@
 **Problems encountered:** I ran `git add .` while my terminal was inside the `backend` folder, so only the backend files were committed and pushed. The Pull Request did not contain the frontend or the README change, which I noticed by checking the Files changed tab, so I closed it. I fixed it by going back to the repository root, running `git add .` again, committing and pushing to the same branch, and reopening the Pull Request. I learned that `git add .` only adds files from the current folder, so I should check `pwd` and `git status` before committing. I also had to understand how the Vite proxy forwards `/api` to the backend and how to run the two servers in two terminals.
 
 **What I learned:** Learned how a React app talks to an Express API with fetch and a bearer token, how component state is used for forms, messages and errors, and how a proxy avoids CORS problems during development. Learned that a backend sometimes has to be extended to fit what the interface needs, and that this can be done with the same test-first workflow. Practiced structuring a frontend into small components and a single API module, designing a consistent theme with CSS variables, and preparing stable element selectors for browser testing.
+
+## Entry 11 – [02/12/2026, 2:12 am]
+
+**Goal:** Learn Selenium WebDriver independently and use it to test the application through a real browser. Also, improve the project's testing setup by adding code coverage reporting and Continuous Integration (CI).
+
+**What I did:** Created a feature branch named `feature/selenium-e2e` and set up a separate `e2e` testing environment using Jest and `selenium-webdriver`. Implemented helper functions using explicit waits to handle elements that might take time to appear, along with a retry mechanism for stale element errors.
+
+Wrote two end-to-end test suites covering the main application workflows. The patient flow included testing an incorrect password, registration, appointment booking, a declined payment, a successful payment with senior pricing, notifications, appointment cancellation and logout. The admin flow covered login, role-based page access and adding a doctor.
+
+Added `data-testid` attributes to React components so Selenium could locate elements using stable selectors instead of depending on CSS classes or visible text. Configured the tests to use a separate seeded test database to avoid interfering with the development database. Also documented a comparison between Selenium and Playwright in `docs/new-tool-selenium.md`.
+
+After that, created another feature branch, `feature/ci-coverage`, to configure Jest code coverage with an 80% threshold and add a GitHub Actions workflow. The workflow runs backend tests with coverage and builds the frontend automatically on pushes and Pull Requests. Opened Pull Requests, addressed review comments and merged the changes after the required checks passed.
+
+**Tools used:** Selenium WebDriver (`selenium-webdriver`), Jest, Google Chrome, GitHub Actions, JavaScript, Node.js, React, Git and GitHub. Resources: Official Selenium documentation, Jest documentation, GitHub Actions documentation, and AI assistance.
+
+**Why:** Previously, most of my tests focused on individual functions, services and routes. However, unit tests with mocks cannot fully verify whether the frontend, backend and database work together correctly during an actual user interaction. Selenium allowed me to automate a real browser and test complete user journeys.
+
+I also wanted to understand the differences between Selenium and Playwright before choosing a browser automation tool. Adding code coverage helped measure how much of the code was exercised by the tests, while the CI workflow automated testing and building so that problems could be detected before changes were merged.
+
+**Problems encountered:** I initially struggled with setting up the GitHub Actions workflow because I was unfamiliar with its required folder structure and file location. I needed to understand that the workflow file had to be created at the repository root inside `.github/workflows/ci.yml`, rather than inside the backend or frontend folders. I also had difficulty creating the nested folders and the YAML file through VS Code, so I learned how to create the complete directory structure and file using PowerShell commands. Another challenge was understanding how the CI workflow connects to the project's existing backend tests, frontend build process and GitHub Pull Requests.
+
+**What I learned:** Learned how Selenium WebDriver interacts with a real browser and how explicit waits help handle asynchronous page updates in React applications. Understood why stable `data-testid` selectors are useful for automated testing and how stale element errors can occur when the DOM changes.
+
+Also learned the difference between unit testing with mocks and end-to-end testing through a real browser, and how both contribute to application reliability. Explored the testing pyramid and why a project generally needs many fast unit tests alongside a smaller number of end-to-end tests.
+
+Finally, learned how to configure Jest coverage thresholds, understand the structure of a GitHub Actions workflow, create nested project directories and YAML files using PowerShell, and automate backend testing and frontend builds. I also gained a better understanding of how CI checks integrate with GitHub Pull Requests and help maintain project quality.
