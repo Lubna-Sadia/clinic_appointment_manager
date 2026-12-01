@@ -51,3 +51,34 @@ it couples the business logic to one vendor's format and makes tests depend on t
 Billing uses **Strategy** to calculate the fee, then **Adapter** to pay it, while booking
 uses **Observer** to announce events. Patterns used so far: Strategy and Observer (behavioral),
 Adapter (structural).
+
+## 4. Factory (Creational): Notifiers
+
+**Problem it solves:** The system can notify patients by email or SMS, and more channels may be added.
+If every place that sends a message builds its own notifier with `new EmailNotifier(...)` or
+`new SmsNotifier(...)`, the construction details (which transport to use) are repeated everywhere and
+adding a channel means editing many files.
+
+**How it is used:** `NotifierFactory.create('email' | 'sms')` is the single place that knows how to build
+each notifier and which transport it needs. `NotificationService` only asks the factory for a channel by
+name. An unknown type throws a clear error. This is a simple factory (one class with a `create`
+method), which is the most common form of the Factory idea in JavaScript.
+
+**Alternative rejected:** Creating notifiers with `new` and `if/else` directly inside `NotificationService`.
+Rejected because the service would depend on every concrete notifier class and every transport, and each new
+channel would require editing the service and its tests.
+
+## How the patterns work together
+
+When a patient books an appointment: **Strategy** works out the fee, **Adapter** talks to the payment
+provider, and **Observer** announces the booking so that `NotificationService` can use the **Factory** to
+create the right notifier and send the confirmation.
+
+| Pattern | Category | Where |
+|---|---|---|
+| Strategy | Behavioral | Pricing (`PricingStrategy` and subclasses) |
+| Observer | Behavioral | Booking events (`EventPublisher`, `NotificationService`) |
+| Adapter | Structural | Payment gateway (`PaymentGatewayAdapter`) |
+| Factory | Creational | Notifiers (`NotifierFactory`) |
+
+Four patterns from three categories (creational, structural, behavioral).
