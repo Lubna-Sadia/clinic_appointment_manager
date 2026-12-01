@@ -23,6 +23,11 @@ A web application for managing clinic appointments: patients book slots with doc
 1. Install dependencies: `cd backend`, then `npm install`
 2. Run the tests: `npm test`
 3. Start the server: `npm start` (runs on http://localhost:3000)
+4. Fill the database with demo data (first time only): `npm run seed`
+5. In a second terminal: `cd frontend`, then `npm install` and `npm run dev`
+6. Open http://localhost:5173
+
+Demo accounts: `admin@clinic.com` / `admin123` and `patient@clinic.com` / `patient123`.
 
 ## API endpoints
 | Method | Path | Access |
