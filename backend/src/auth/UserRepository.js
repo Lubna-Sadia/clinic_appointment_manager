@@ -1,3 +1,14 @@
+function mapUser(row) {
+  if (!row) return undefined;
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    passwordHash: row.password_hash,
+    role: row.role,
+  };
+}
+
 class UserRepository {
   constructor(db) {
     this.db = db;
@@ -11,15 +22,11 @@ class UserRepository {
   }
 
   findByEmail(email) {
-    const row = this.db.prepare('SELECT * FROM users WHERE email = ?').get(email);
-    if (!row) return undefined;
-    return {
-      id: row.id,
-      name: row.name,
-      email: row.email,
-      passwordHash: row.password_hash,
-      role: row.role,
-    };
+    return mapUser(this.db.prepare('SELECT * FROM users WHERE email = ?').get(email));
+  }
+
+  findById(id) {
+    return mapUser(this.db.prepare('SELECT * FROM users WHERE id = ?').get(id));
   }
 }
 

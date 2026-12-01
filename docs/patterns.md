@@ -30,3 +30,24 @@ observer is caught, so it cannot break the booking.
 **Alternative rejected:** Calling the notifier and billing code directly inside `BookingService.book()`.
 Rejected because the booking logic would depend on every other module, tests would need all of them,
 and adding a new reaction would mean editing tested booking code.
+
+
+## 3. Adapter (Structural): Payment gateway
+
+**Problem it solves:** Third-party payment SDKs have their own interface (amounts in cents,
+their own status names, their own response format). If billing code calls the SDK directly,
+the whole system becomes tied to one provider, and switching providers means rewriting billing logic.
+
+**How it is used:** `BillingService` only knows a simple interface: `pay(amount, { cardToken })`
+returning `{ success, transactionId }`. `PaymentGatewayAdapter` implements it by converting
+the amount to cents, calling `FakePaymentSDK.makeCharge()` and translating the response.
+A different provider only needs a new adapter. In tests, the gateway and the SDK are replaced by mocks.
+
+**Alternative rejected:** Calling the SDK directly from `BillingService`. Rejected because
+it couples the business logic to one vendor's format and makes tests depend on the real provider.
+
+## How the patterns work together
+
+Billing uses **Strategy** to calculate the fee, then **Adapter** to pay it, while booking
+uses **Observer** to announce events. Patterns used so far: Strategy and Observer (behavioral),
+Adapter (structural).
