@@ -44,3 +44,10 @@ Demo accounts: `admin@clinic.com` / `admin123` and `patient@clinic.com` / `patie
 | DELETE | /appointments/:id | patient (own) or admin |
 | POST | /payments | patient |
 | GET | /notifications/mine | patient |
+
+## End-to-end tests (Selenium)
+Requires Google Chrome. Start the backend with a test database and the frontend, then run the tests:
+
+1. Terminal 1: `cd backend`, then set `DB_FILE=e2e.db`, run `npm run seed` and `npm start`
+2. Terminal 2: `cd frontend`, then `npm run dev`
+3. Terminal 3: `cd e2e`, then `npm install` and `npm test`
