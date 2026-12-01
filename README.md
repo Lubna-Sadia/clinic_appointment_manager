@@ -20,4 +20,18 @@ A web application for managing clinic appointments: patients book slots with doc
 - Every feature goes through a pull request into `main`.
 
 ## How to run
-(To be filled in as the project grows.)
+## API endpoints
+| Method | Path | Access |
+|---|---|---|
+| GET | /health | public |
+| POST | /auth/register | public |
+| POST | /auth/login | public |
+| GET | /doctors | public |
+| POST | /doctors | admin |
+| GET | /doctors/:id/slots | public |
+| POST | /doctors/:id/slots | admin |
+| POST | /appointments | patient |
+| GET | /appointments/mine | patient |
+| DELETE | /appointments/:id | patient (own) or admin |
+| POST | /payments | patient |
+| GET | /notifications/mine | patient |
