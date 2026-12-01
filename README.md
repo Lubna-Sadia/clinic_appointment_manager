@@ -1,5 +1,7 @@
 # Clinic Appointment Manager
 
+![CI](https://github.com/Lubna-Sadia/clinic_appointment_manager/actions/workflows/ci.yml/badge.svg)
+
 A web application for managing clinic appointments: patients book slots with doctors, pay fees, and get notifications.
 
 ## Tech stack
@@ -51,3 +53,7 @@ Requires Google Chrome. Start the backend with a test database and the frontend,
 1. Terminal 1: `cd backend`, then set `DB_FILE=e2e.db`, run `npm run seed` and `npm start`
 2. Terminal 2: `cd frontend`, then `npm run dev`
 3. Terminal 3: `cd e2e`, then `npm install` and `npm test`
+
+
+## Continuous integration
+Every push and pull request to `main` runs GitHub Actions: backend unit tests with a coverage threshold (80% lines and functions) and a production build of the frontend. The Selenium tests are run locally because they need a browser and both servers.
